@@ -1,0 +1,97 @@
+import java.util.Scanner;
+
+public class GajiKaryawan {
+    public static void main(String[] args) {
+        // Array Gaji untuk setiap golongan (A=indeks 0, B=indeks 1, C=indeks 2)
+        int[] gaji = {5000000, 6500000, 9500000};
+        
+        // Array Persen lembur untuk 1, 2, 3, 4, >=5 jam
+        int[] persenLembur = {30, 32, 34, 36, 38};
+        
+        Scanner scanner = new Scanner(System.in);
+        
+        // Output header
+        System.out.println("==================================================");
+        System.out.println("PROGRAM PERHITUNGAN GAJI KARYAWAN");
+        System.out.println("==================================================");
+        
+        // Input golongan
+        System.out.print("Masukkan Golongan Karyawan (A/B/C): ");
+        String golongan = scanner.nextLine().toUpperCase();
+        
+        // Validasi golongan dan mendapatkan indeks
+        int indeksGolongan = -1;
+        if (golongan.equals("A")) {
+            indeksGolongan = 0;
+        } else if (golongan.equals("B")) {
+            indeksGolongan = 1;
+        } else if (golongan.equals("C")) {
+            indeksGolongan = 2;
+        }
+        
+        if (indeksGolongan == -1) {
+            System.out.println("Golongan tidak valid! Harap masukkan A, B, atau C.");
+        } else {
+            // Ambil gaji pokok dari Array
+            int gajiPokok = gaji[indeksGolongan];
+            
+            System.out.println();
+            System.out.println("Golongan: " + golongan);
+            System.out.println("Gaji Pokok: Rp " + gajiPokok);
+            
+            // Input jam lembur
+            System.out.print("\nMasukkan jumlah jam lembur: ");
+            int jamLembur = scanner.nextInt();
+            
+            if (jamLembur > 0) {
+                // Menentukan indeks persen lembur
+                int indeksLembur = -1;
+                if (jamLembur == 1) {
+                    indeksLembur = 0;
+                } else if (jamLembur == 2) {
+                    indeksLembur = 1;
+                } else if (jamLembur == 3) {
+                    indeksLembur = 2;
+                } else if (jamLembur == 4) {
+                    indeksLembur = 3;
+                } else if (jamLembur >= 5) {
+                    indeksLembur = 4;
+                }
+                
+                // Ambil persen lembur dari Array
+                int persen = persenLembur[indeksLembur];
+                
+                // Hitung gaji lembur (menggunakan double untuk hasil akurat)
+                double gajiLembur = (persen / 100.0) * gajiPokok;
+                
+                // Total gaji
+                double totalGaji = gajiPokok + gajiLembur;
+                
+                System.out.println();
+                System.out.println("==================================================");
+                System.out.println("RINCIAN GAJI");
+                System.out.println("==================================================");
+                System.out.println("Golongan              : " + golongan);
+                System.out.println("Gaji Pokok            : Rp " + gajiPokok);
+                System.out.println("Jam Lembur            : " + jamLembur + " jam");
+                System.out.println("Persen Lembur         : " + persen + "%");
+                System.out.println("Gaji Lembur           : Rp " + (int)gajiLembur);
+                System.out.println("TOTAL GAJI            : Rp " + (int)totalGaji);
+                System.out.println("==================================================");
+            } else {
+                // Tidak ada lembur
+                System.out.println();
+                System.out.println("==================================================");
+                System.out.println("RINCIAN GAJI");
+                System.out.println("==================================================");
+                System.out.println("Golongan    : " + golongan);
+                System.out.println("Gaji Pokok  : Rp " + gajiPokok);
+                System.out.println("Jam Lembur  : 0 jam (tidak lembur)");
+                System.out.println("TOTAL GAJI  : Rp " + gajiPokok);
+                System.out.println("==================================================");
+            }
+        }
+        
+        scanner.close();
+    }
+}
